@@ -65,10 +65,9 @@ A chain must run Cancun opcodes (the verifier uses `MCOPY`) and have the standar
 | [`nullpools-web`](https://github.com/nullpoolscom/nullpools-web) | Web app and public site: accounts, markets, swaps, liquidity, chain deployment |
 | [`nullpools-evm`](https://github.com/nullpoolscom/nullpools-evm) | Solidity vault and pools, ML-DSA verifier integration, deploy scripts, chain registry, tests |
 | [`nullpools-relayer`](https://github.com/nullpoolscom/nullpools-relayer) | Relayer: watches signed orders and submits them for the fee |
-| [`nullpools-ledger`](https://github.com/nullpoolscom/nullpools-ledger) | Cairo mailbox on Starknet that carries signed orders. Holds no funds, no owner, no upgrade |
 | [`nullpools-api-client`](https://github.com/nullpoolscom/nullpools-api-client) | OpenAPI contract and generated client packages |
 | [`nullpools-docs`](https://github.com/nullpoolscom/nullpools-docs) | Protocol guide, architecture, vault design, chain list, security |
-| [`nullpools-starknet`](https://github.com/nullpoolscom/nullpools-starknet) | Earlier Cairo contracts (LayerZero adapter and backed tokens), kept for reference |
+| [`nullpools-starknet`](https://github.com/nullpoolscom/nullpools-starknet) | Cairo ledger on Starknet: a mailbox that carries signed orders. Holds no funds, no owner, no upgrade |
 | [`nullpools-zk-research`](https://github.com/nullpoolscom/nullpools-zk-research) | Archived Circom experiments from earlier designs |
 | [`.github`](https://github.com/nullpoolscom/.github) | This organization profile |
 
