@@ -1,10 +1,24 @@
-# Nullpools
+<div align="center">
 
-![Nullpools product and architecture concept](./assets/nullpools-banner.png)
+<img src="./assets/hero.svg" alt="Nullpools: post-quantum shadow pools for every EVM chain" width="100%">
 
-**Post-quantum shadow pools for every EVM chain.**
+<a href="https://nullpools.com"><img alt="web nullpools.com" src="https://img.shields.io/badge/web-nullpools.com-0d1117?style=flat-square&labelColor=24292f"></a>
+<a href="https://x.com/nullpoolsdotcom"><img alt="X nullpoolsdotcom" src="https://img.shields.io/badge/X-nullpoolsdotcom-0d1117?style=flat-square&labelColor=24292f"></a>
+<a href="https://github.com/nullpoolscom/nullpools-docs"><img alt="accounts ML-DSA FIPS 204" src="https://img.shields.io/badge/accounts-ML--DSA%20FIPS%20204-0d1117?style=flat-square&labelColor=24292f"></a>
+<a href="https://github.com/nullpoolscom/nullpools-starknet"><img alt="ledger Starknet" src="https://img.shields.io/badge/ledger-Starknet-0d1117?style=flat-square&labelColor=24292f"></a>
+<a href="https://github.com/nullpoolscom/nullpools-docs/blob/main/CHAINS.md"><img alt="chains 40 EVM" src="https://img.shields.io/badge/chains-40%20EVM-0d1117?style=flat-square&labelColor=24292f"></a>
 
-Nullpools lets anyone launch a shadow swap pool for any token pair on any EVM-compatible chain, with no permission needed. You trade from a post-quantum ML-DSA (FIPS 204) account that is separate from your wallet. Relayers submit your orders, so your wallet never signs a swap. Funds sit in one shared pool per chain that has no owner and no way to change its code.
+**Signs** every order from a post-quantum account that is separate from your wallet.<br>
+**Executes** through open relayers, so your wallet never signs a swap.<br>
+**Settles** in one ownerless vault per chain, at the same address everywhere.
+
+[Website](https://nullpools.com) · [App](https://nullpools.com/app) · [Docs](https://github.com/nullpoolscom/nullpools-docs) · [Chains](#supported-chains) · [Repositories](#repositories) · [X](https://x.com/nullpoolsdotcom)
+
+<img src="./assets/stats.svg" alt="40 EVM chains, 1 ownerless vault per chain, ML-DSA signatures, 12 of 12 ledger tests, 1% pool fee" width="100%">
+
+<sub><em>contract not audited yet, try with small amounts first</em></sub>
+
+</div>
 
 ## What it does
 
@@ -18,6 +32,8 @@ Nullpools lets anyone launch a shadow swap pool for any token pair on any EVM-co
 Deposits and withdrawals are public on-chain.
 
 ## How it works
+
+<img src="./assets/nullpools-overview.png" alt="Nullpools product and architecture overview" width="100%">
 
 ```mermaid
 flowchart LR
@@ -52,7 +68,13 @@ Money moves in one place only: the shared pool contract on each EVM chain. Your 
 
 ## Supported chains
 
+<img src="./assets/chains.svg" alt="40 supported EVM chains" width="100%">
+
+<details><summary>List as text</summary>
+
 Robinhood Chain · Ethereum · HyperEVM · Elysium · BNB Chain · Base · Polygon · Arbitrum · Optimism · Linea · Scroll · Blast · Mantle · Mode · Zora · Taiko · Manta Pacific · Fraxtal · Ink · Unichain · World Chain · Soneium · Lisk · opBNB · Katana · Avalanche · Gnosis · Celo · Sonic · Cronos · Moonbeam · Moonriver · Aurora · Sei · Berachain · Flare · Core · Monad · MegaETH · Plasma
+
+</details>
 
 **Solana: coming soon.**
 
