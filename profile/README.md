@@ -7,6 +7,8 @@
 <a href="https://github.com/nullpoolscom/nullpools-docs"><img alt="accounts ML-DSA FIPS 204" src="https://img.shields.io/badge/accounts-ML--DSA%20FIPS%20204-0d1117?style=flat-square&labelColor=24292f"></a>
 <a href="https://github.com/nullpoolscom/nullpools-starknet"><img alt="ledger Starknet" src="https://img.shields.io/badge/ledger-Starknet-0d1117?style=flat-square&labelColor=24292f"></a>
 <a href="https://github.com/nullpoolscom/nullpools-docs/blob/main/CHAINS.md"><img alt="chains 40 EVM" src="https://img.shields.io/badge/chains-40%20EVM-0d1117?style=flat-square&labelColor=24292f"></a>
+<a href="https://github.com/nullpoolscom/nullpools-evm"><img alt="vault same address everywhere" src="https://img.shields.io/badge/vault-same%20address%20everywhere-0d1117?style=flat-square&labelColor=24292f"></a>
+<a href="https://github.com/nullpoolscom/nullpools-relayer"><img alt="relayers permissionless" src="https://img.shields.io/badge/relayers-permissionless-0d1117?style=flat-square&labelColor=24292f"></a>
 
 **Signs** every order from a post-quantum account that is separate from your wallet.<br>
 **Executes** through open relayers, so your wallet never signs a swap.<br>
