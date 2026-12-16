@@ -2,211 +2,78 @@
 
 ![Nullpools product and architecture concept](./assets/nullpools-concept-banner.png)
 
-**Privacy pools for any compatible token pair. Powered by Starknet shielded accounts, EVM and Solana connectivity, programmable execution, community liquidity, and cross-source routing.**
+**Post-quantum shadow pools for every EVM chain.**
 
-Nullpools combines permissionless markets, programmable Uniswap v4 execution, community-owned liquidity, and a privacy account layer built around Starknet Shadow Accounts and STRK20.
+Nullpools lets anyone launch a shadow swap pool for any token pair on any EVM-compatible chain, with no permission needed. You trade from a post-quantum ML-DSA (FIPS 204) account that is separate from your wallet. Relayers submit your orders, so your wallet never signs a swap. Funds sit in one shared pool per chain that has no owner and no way to change its code.
 
-## What Nullpools brings together
+## What it does
 
-- **Permissionless markets:** create a pool for a compatible token pair, with a distinct market identity and configurable behavior.
-- **Programmable liquidity:** Uniswap v4 Pools and Hooks, Meteora DLMM, Orca Whirlpools, and Raydium AMM/CLMM.
-- **Community liquidity:** support multiple independent liquidity providers, positions, and pool-level fee allocation.
-- **Cross-source routing:** compare Nullpools pools, KyberSwap, Matcha, Meteora, Orca, and Raydium routes.
-- **Shielded accounts:** use Starknet Shadow Accounts with STRK20 private notes, commitments, proofs, and nullifiers.
-- **Connected networks:** Robinhood Chain, Ethereum, Base, BNB Chain, Solana, and Starknet.
-- **Long-term security research:** explore quantum-resistant signatures and identity design.
+- **Permissionless markets.** Create a market for any token pair, seed it with liquidity and earn from every swap. No listing and no approval.
+- **Post-quantum accounts.** An account is the hash of an ML-DSA-44 public key. Every withdrawal, swap and liquidity action needs a valid ML-DSA signature from that key.
+- **Ownerless vault.** One shared pool contract per chain. No owner, no proxy, no pause, no admin. Only an account's own signature moves its funds.
+- **Open relayer network.** Anyone with gas can relay signed orders and earn the fee the user signed. If no relayer picks an order up, you can submit it yourself.
+- **Any EVM chain.** 40 chains are supported out of the box with public RPCs only. Anyone can deploy the pool on a chain from their own wallet by paying the one-time gas.
+- **Two fees, both shown before you sign.** A pool swap fee (1% of the output, split 50% market creator, 20% treasury, 30% liquidity providers) and the relayer fee, which is locked into your signature.
 
-## Protocol architecture
+Deposits and withdrawals are public on-chain.
 
-```mermaid
-flowchart TB
-    subgraph Access["Wallets and accounts"]
-        EVMWallet["EVM wallets"]
-        SolanaWallet["Solana wallets"]
-        Shadow["Starknet Shadow Account"]
-        STRK20["STRK20 shielded account"]
-        Shadow <--> STRK20
-    end
-
-    subgraph App["Nullpools application"]
-        Client["Web client"]
-        Markets["Market directory"]
-        Client --> Markets
-    end
-
-    subgraph Market["Markets and programmable pools"]
-        Factory["Permissionless pool creation"]
-        Registry["Market registry"]
-        V4["Uniswap v4 PoolManager"]
-        Hook["Pool-specific v4 Hook"]
-        LPs["Independent LP positions"]
-        Factory --> Registry
-        Registry --> V4
-        V4 <--> Hook
-        LPs --> V4
-    end
-
-    subgraph Routing["Cross-source routing"]
-        Router["Route aggregator"]
-        Internal["Nullpools Pools"]
-        Kyber["KyberSwap"]
-        Matcha["Matcha"]
-        Meteora["Meteora DLMM"]
-        Orca["Orca Whirlpools"]
-        Raydium["Raydium AMM / CLMM"]
-        Selection["Quote comparison and route selection"]
-        Router --> Internal
-        Router --> Kyber
-        Router --> Matcha
-        Router --> Meteora
-        Router --> Orca
-        Router --> Raydium
-        Internal --> Selection
-        Kyber --> Selection
-        Matcha --> Selection
-        Meteora --> Selection
-        Orca --> Selection
-        Raydium --> Selection
-    end
-
-    subgraph Settlement["Cross-chain settlement"]
-        Vault["EVM vault and execution"]
-        LZ["LayerZero V2"]
-        OApp["Starknet OApp"]
-        Backed["Backed NullToken"]
-        Vault --> LZ --> OApp --> Backed --> STRK20
-    end
-
-    subgraph Networks["Network connectivity"]
-        RH["Robinhood Chain"]
-        ETH["Ethereum"]
-        Base["Base"]
-        BNB["BNB Chain"]
-        Solana["Solana"]
-    end
-
-    EVMWallet --> Client
-    SolanaWallet --> Client
-    Client --> Factory
-    Client --> Router
-    Selection --> Vault
-    RH --> Vault
-    ETH --> Vault
-    Base --> Vault
-    BNB --> Vault
-    SolanaWallet --> Solana
-    OApp --> Shadow
-```
-
-## Flow 1 — create a market and add liquidity
-
-```mermaid
-sequenceDiagram
-    actor Creator
-    actor LP as Liquidity provider
-    participant App as Nullpools app
-    participant Factory as Pool factory
-    participant Registry as Market registry
-    participant Hook as Uniswap v4 Hook
-    participant Pool as Uniswap v4 pool
-
-    Creator->>App: Select token pair and pool parameters
-    App->>Factory: Create market
-    Factory->>Registry: Register market identity and configuration
-    Factory->>Pool: Initialize pool
-    Pool->>Hook: Attach programmable execution logic
-    LP->>App: Choose market and liquidity position
-    App->>Pool: Add liquidity
-    Pool-->>Registry: Update market liquidity state
-    Registry-->>App: Publish market and position data
-```
-
-## Flow 2 — compare routes and execute
+## How it works
 
 ```mermaid
 flowchart LR
-    Intent["Token pair and trade amount"] --> Quotes["Request executable quotes"]
-    Quotes --> Internal["Nullpools Pools"]
-    Quotes --> Kyber["KyberSwap"]
-    Quotes --> Matcha["Matcha"]
-    Quotes --> Meteora["Meteora DLMM"]
-    Quotes --> Orca["Orca Whirlpools"]
-    Quotes --> Raydium["Raydium AMM / CLMM"]
-    Internal --> Compare["Compare output, fees, impact, and route requirements"]
-    Kyber --> Compare
-    Matcha --> Compare
-    Meteora --> Compare
-    Orca --> Compare
-    Raydium --> Compare
-    Compare --> Choose["Select route"]
-    Choose --> Wallet["Wallet approval"]
-    Wallet --> Execute["Execute through selected source"]
-    Execute --> Receipt["Transaction receipt and settlement result"]
+    subgraph You
+        Key["ML-DSA account<br/>(from recovery words)"]
+        Wallet["EVM wallet"]
+    end
+    subgraph Network
+        Ledger["Starknet ledger<br/>(mailbox for signed orders)"]
+        Relayers["Open relayer network"]
+    end
+    subgraph Chain["Each EVM chain"]
+        Pool["Shared pool<br/>no owner, no upgrade"]
+        Verifier["ML-DSA verifier"]
+    end
+
+    Wallet -->|deposit| Pool
+    Key -->|sign order| Ledger
+    Ledger --> Relayers
+    Relayers -->|submit order| Pool
+    Pool --> Verifier
+    Pool -->|settled swap| Key
 ```
 
-## Flow 3 — shield assets through a Starknet Shadow Account
+1. **Create** an account from recovery words. It is derived locally and stays separate from your wallet.
+2. **Deposit** a token into the shared pool of a chain.
+3. **Sign** an order (swap, add or remove liquidity, withdraw, claim fees) in your browser.
+4. **Relay.** The signed order goes to the Starknet ledger, which only carries messages. A relayer picks it up.
+5. **Settle.** The relayer submits it to the pool. The pool verifies the ML-DSA signature on-chain, executes, and pays the relayer fee.
 
-```mermaid
-sequenceDiagram
-    actor User
-    participant Wallet as EVM wallet
-    participant Vault as EVM vault
-    participant LZ as LayerZero V2
-    participant OApp as Starknet OApp
-    participant Token as Backed NullToken
-    participant STRK20 as STRK20
-    participant Shadow as Starknet Shadow Account
+Money moves in one place only: the shared pool contract on each EVM chain. Your key, the relayers and the Starknet ledger carry signed messages.
 
-    User->>Wallet: Map wallet to Shadow Account
-    User->>Wallet: Approve asset deposit or selected route
-    Wallet->>Vault: Submit transaction
-    Vault->>LZ: Send authenticated settlement message
-    LZ->>OApp: Deliver message
-    OApp->>OApp: Check peer, asset, recipient, and replay state
-    OApp->>Token: Mint backed token representation
-    User->>STRK20: Authorize screened private-note credit
-    Token->>STRK20: Deposit backed representation
-    STRK20->>Shadow: Credit private note
-    Shadow-->>User: Show shielded account balance
-```
+## Supported chains
 
-## Flow 4 — spend or redeem a private note
+Robinhood Chain · Ethereum · HyperEVM · Elysium · BNB Chain · Base · Polygon · Arbitrum · Optimism · Linea · Scroll · Blast · Mantle · Mode · Zora · Taiko · Manta Pacific · Fraxtal · Ink · Unichain · World Chain · Soneium · Lisk · opBNB · Katana · Avalanche · Gnosis · Celo · Sonic · Cronos · Moonbeam · Moonriver · Aurora · Sei · Berachain · Flare · Core · Monad · MegaETH · Plasma
 
-```mermaid
-flowchart LR
-    Shadow["Starknet Shadow Account"] --> Note["Select private note"]
-    Note --> Proof["Create wallet-authorized proof"]
-    Proof --> Nullifier["Consume note nullifier"]
-    Nullifier --> Action{"Choose action"}
-    Action -->|Private swap| Route["Execute selected market or route"]
-    Route --> Output["Receive and shield output note"]
-    Action -->|Unshield| Release["Request screened release"]
-    Release --> Claim["Release backed token representation"]
-    Claim --> Destination["Route or redeem to connected network"]
-```
+**Solana: coming soon.**
 
-## Networks and account layers
-
-| Layer | Networks and components |
-|---|---|
-| EVM connectivity | Robinhood Chain · Ethereum · Base · BNB Chain |
-| Solana liquidity | [Meteora DLMM](https://docs.meteora.ag/) · [Orca Whirlpools](https://docs.orca.so/) · [Raydium AMM/CLMM](https://docs.raydium.io/) |
-| Privacy account | Starknet Shadow Account · STRK20 |
-| Programmable liquidity | Uniswap v4 Pools · Uniswap v4 Hooks · Meteora DLMM · Orca Whirlpools · Raydium AMM/CLMM |
-| EVM routing | KyberSwap · Matcha |
-| Cross-chain messaging | LayerZero V2 |
+A chain must run Cancun opcodes (the verifier uses `MCOPY`) and have the standard CREATE2 proxy. See the [chain list](https://github.com/nullpoolscom/nullpools-docs/blob/main/CHAINS.md).
 
 ## Repositories
 
-- [`.github` — organization profile and project diagrams](https://github.com/nullpoolscom/.github)
-- [`nullpools-web` — web application and wallet experience](https://github.com/nullpoolscom/nullpools-web)
-- [`nullpools-api-client` — OpenAPI contract and generated client packages](https://github.com/nullpoolscom/nullpools-api-client)
-- [`nullpools-evm` — Solidity markets, Hooks, routing, and vaults](https://github.com/nullpoolscom/nullpools-evm)
-- [`nullpools-starknet` — Cairo adapter and backed-token contracts](https://github.com/nullpoolscom/nullpools-starknet)
-- [`nullpools-zk-research` — Circom privacy research](https://github.com/nullpoolscom/nullpools-zk-research)
-- [`nullpools-docs` — protocol and integration documentation](https://github.com/nullpoolscom/nullpools-docs)
+| Repository | What it holds |
+|---|---|
+| [`nullpools-web`](https://github.com/nullpoolscom/nullpools-web) | Web app and public site: accounts, markets, swaps, liquidity, chain deployment |
+| [`nullpools-evm`](https://github.com/nullpoolscom/nullpools-evm) | Solidity vault and pools, ML-DSA verifier integration, deploy scripts, chain registry, tests |
+| [`nullpools-relayer`](https://github.com/nullpoolscom/nullpools-relayer) | Relayer: watches signed orders and submits them for the fee |
+| [`nullpools-ledger`](https://github.com/nullpoolscom/nullpools-ledger) | Cairo mailbox on Starknet that carries signed orders. Holds no funds, no owner, no upgrade |
+| [`nullpools-api-client`](https://github.com/nullpoolscom/nullpools-api-client) | OpenAPI contract and generated client packages |
+| [`nullpools-docs`](https://github.com/nullpoolscom/nullpools-docs) | Protocol guide, architecture, vault design, chain list, security |
+| [`nullpools-starknet`](https://github.com/nullpoolscom/nullpools-starknet) | Earlier Cairo contracts (LayerZero adapter and backed tokens), kept for reference |
+| [`nullpools-zk-research`](https://github.com/nullpoolscom/nullpools-zk-research) | Archived Circom experiments from earlier designs |
+| [`.github`](https://github.com/nullpoolscom/.github) | This organization profile |
 
 ## Links
 
 - [Website](https://nullpools.com)
-- [X.com/nullpoolsdotcom](https://x.com/nullpoolsdotcom)
+- [X: @nullpoolsdotcom](https://x.com/nullpoolsdotcom)
+- [GitHub: nullpoolscom](https://github.com/nullpoolscom)
