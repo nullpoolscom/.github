@@ -1,6 +1,6 @@
 # Nullpools
 
-![Nullpools product and architecture concept](./assets/nullpools-concept-banner.png)
+![Nullpools product and architecture concept](./assets/nullpools-banner.png)
 
 **Post-quantum shadow pools for every EVM chain.**
 
