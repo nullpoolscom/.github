@@ -9,6 +9,13 @@
 <a href="https://github.com/nullpoolscom/nullpools-docs/blob/main/CHAINS.md"><img alt="chains 40 EVM" src="https://img.shields.io/badge/chains-40%20EVM-0d1117?style=flat-square&labelColor=24292f"></a>
 <a href="https://github.com/nullpoolscom/nullpools-evm"><img alt="vault same address everywhere" src="https://img.shields.io/badge/vault-same%20address%20everywhere-0d1117?style=flat-square&labelColor=24292f"></a>
 <a href="https://github.com/nullpoolscom/nullpools-relayer"><img alt="relayers permissionless" src="https://img.shields.io/badge/relayers-permissionless-0d1117?style=flat-square&labelColor=24292f"></a>
+<br>
+<a href="https://github.com/nullpoolscom/nullpools-evm/blob/main/LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-2f6b1f?style=flat-square&labelColor=24292f"></a>
+<a href="https://github.com/nullpoolscom/nullpools-evm"><img alt="solidity 0.8.26" src="https://img.shields.io/badge/solidity-0.8.26-0d1117?style=flat-square&labelColor=24292f"></a>
+<a href="https://github.com/nullpoolscom/nullpools-starknet"><img alt="cairo 2.14" src="https://img.shields.io/badge/cairo-2.14-0d1117?style=flat-square&labelColor=24292f"></a>
+<a href="https://voyager.online/contract/0x02e783bb4048cc218c921ad426f479ebf3b29c6091e1cc32b00e93f537d688e1"><img alt="source verified on Voyager" src="https://img.shields.io/badge/source-verified%20on%20Voyager-0d1117?style=flat-square&labelColor=24292f"></a>
+<a href="https://github.com/nullpoolscom/nullpools-starknet/actions/workflows/ci.yml"><img alt="starknet ledger CI" src="https://github.com/nullpoolscom/nullpools-starknet/actions/workflows/ci.yml/badge.svg"></a>
+<a href="https://github.com/nullpoolscom/nullpools-api-client/actions/workflows/ci.yml"><img alt="api client CI" src="https://github.com/nullpoolscom/nullpools-api-client/actions/workflows/ci.yml/badge.svg"></a>
 
 **Signs** every order from a post-quantum account that is separate from your wallet.<br>
 **Executes** through open relayers, so your wallet never signs a swap.<br>
@@ -67,6 +74,17 @@ flowchart LR
 5. **Settle.** The relayer submits it to the pool. The pool verifies the ML-DSA signature on-chain, executes, and pays the relayer fee.
 
 Money moves in one place only: the shared pool contract on each EVM chain. Your key, the relayers and the Starknet ledger carry signed messages.
+
+## Deployed contracts
+
+| Contract | Network | Address |
+|---|---|---|
+| Vault | Every EVM chain, same address (CREATE2) | [`0x5Bb8dfbcEb4e883B9E9C11b515A10fFe122264c9`](https://robinhoodchain.blockscout.com/address/0x5Bb8dfbcEb4e883B9E9C11b515A10fFe122264c9) |
+| ML-DSA verifier | Robinhood Chain | [`0xb81140b3d460771a264E9ca7B6d02CE03cC2211C`](https://robinhoodchain.blockscout.com/address/0xb81140b3d460771a264E9ca7B6d02CE03cC2211C) |
+| Keccak helper | Robinhood Chain | [`0x90206ebE9f2bf4d8F11A541bf6d451e6D826deF5`](https://robinhoodchain.blockscout.com/address/0x90206ebE9f2bf4d8F11A541bf6d451e6D826deF5) |
+| Ledger | Starknet mainnet | [`0x02e783bb4048cc218c921ad426f479ebf3b29c6091e1cc32b00e93f537d688e1`](https://voyager.online/contract/0x02e783bb4048cc218c921ad426f479ebf3b29c6091e1cc32b00e93f537d688e1) |
+
+The vault address is the same on every chain because it is deployed with CREATE2. The vault has code only on chains where it has been activated; today that is Robinhood Chain (chain id 4663). Ledger class hash: [`0x206fca493b2839c63714fc55f458715a117aebaa7714e60a3de87346cf4efd2`](https://voyager.online/class/0x206fca493b2839c63714fc55f458715a117aebaa7714e60a3de87346cf4efd2).
 
 ## Supported chains
 
