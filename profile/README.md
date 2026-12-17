@@ -31,14 +31,19 @@
 ## What it does
 
 - **Permissionless pools.** Create a shadow pool for any token pair, seed it with liquidity and earn from every swap. No listing and no approval.
-- **Post-quantum accounts.** An account is the hash of an ML-DSA-44 public key. Every withdrawal, swap and liquidity action needs a valid ML-DSA signature from that key.
+- **Post-quantum accounts.** Nullpools is post-quantum first. Your account is an off-chain ML-DSA (FIPS 204) key derived from 24 recovery words and kept encrypted in your browser, not a wallet. Its id is the hash of the ML-DSA-44 public key, and every withdrawal, swap and liquidity action needs a valid signature from that key.
 - **Ownerless vault.** One shared pool contract per chain. No owner, no proxy, no pause, no admin. Only an account's own signature moves its funds.
-- **Open relayer network.** Anyone with gas can relay signed orders and earn the fee the user signed. If no relayer picks an order up, you can submit it yourself.
+- **Open relayer network.** There is no default relayer. Anyone with gas can execute a posted order from the Feed in the app, or run the relayer bot, and earn the fee the user signed. If no relayer picks an order up, you can submit it yourself.
 - **Any EVM chain.** 40 chains are supported out of the box with public RPCs only. Anyone can deploy the pool on a chain from their own wallet by paying the one-time gas.
 - **Two ways to swap.** Route through a Nullpools pool (1% pool fee), or through an aggregator with no pool fee: KyberSwap and 0x (Matcha) on EVM chains where they list the chain. You see both quotes before you sign.
 - **Two fees, both shown before you sign.** A pool swap fee (1% of the output, split 10% pool creator, 20% treasury, 70% liquidity providers) and the relayer fee, which is locked into your signature.
 
-Deposits and withdrawals are public on-chain.
+**Two ways to fund an account:**
+
+- **Direct deposit.** Your wallet calls the vault. It is the simplest path, but the deposit event records your wallet next to your account, so the two are linked on-chain.
+- **Private route.** Funds travel through an exchange route and arrive from a one-time wallet, so nothing on-chain links your account to your wallet. It takes minutes and charges the exchange's fees.
+
+Balances and vault events are public on-chain either way.
 
 ## How it works
 
@@ -68,7 +73,7 @@ flowchart LR
 ```
 
 1. **Create** an account from recovery words. It is derived locally and stays separate from your wallet.
-2. **Deposit** a token into the shared pool of a chain.
+2. **Deposit** a token into the shared pool of a chain, directly from your wallet or through the private route.
 3. **Sign** an order (swap, add or remove liquidity, withdraw, claim fees) in your browser.
 4. **Relay.** The signed order goes to the Starknet ledger, which only carries messages. A relayer picks it up.
 5. **Settle.** The relayer submits it to the pool. The pool verifies the ML-DSA signature on-chain, executes, and pays the relayer fee.
@@ -106,7 +111,9 @@ A chain must run Cancun opcodes (the verifier uses `MCOPY`) and have the standar
 |---|---|
 | [`nullpools-web`](https://github.com/nullpoolscom/nullpools-web) | Web app and public site: accounts, pools, swaps, liquidity, chain deployment |
 | [`nullpools-evm`](https://github.com/nullpoolscom/nullpools-evm) | Solidity vault and pools, ML-DSA verifier integration, deploy scripts, chain registry, tests |
-| [`nullpools-relayer`](https://github.com/nullpoolscom/nullpools-relayer) | Relayer: watches signed orders and submits them for the fee |
+| [`nullpools-relayer`](https://github.com/nullpoolscom/nullpools-relayer) | Optional relayer bot: watches signed orders and submits them for the fee |
+| [`nullpools-api`](https://github.com/nullpoolscom/nullpools-api) | Backend: RPC proxy, quotes, signed-order feed, market index, private-route proxy. No accounts, no keys, no funds |
+| [`nullpools-api-client`](https://github.com/nullpoolscom/nullpools-api-client) | OpenAPI contract and generated clients |
 | [`nullpools-docs`](https://github.com/nullpoolscom/nullpools-docs) | Protocol guide, architecture, vault design, chain list, security |
 | [`nullpools-starknet`](https://github.com/nullpoolscom/nullpools-starknet) | Cairo ledger on Starknet: a mailbox that carries signed orders. Holds no funds, no owner, no upgrade |
 | [`nullpools-zk-research`](https://github.com/nullpoolscom/nullpools-zk-research) | Archived Circom experiments from earlier designs |
