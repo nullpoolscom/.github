@@ -30,13 +30,13 @@
 
 ## What it does
 
-- **Permissionless markets.** Create a market for any token pair, seed it with liquidity and earn from every swap. No listing and no approval.
+- **Permissionless pools.** Create a shadow pool for any token pair, seed it with liquidity and earn from every swap. No listing and no approval.
 - **Post-quantum accounts.** An account is the hash of an ML-DSA-44 public key. Every withdrawal, swap and liquidity action needs a valid ML-DSA signature from that key.
 - **Ownerless vault.** One shared pool contract per chain. No owner, no proxy, no pause, no admin. Only an account's own signature moves its funds.
 - **Open relayer network.** Anyone with gas can relay signed orders and earn the fee the user signed. If no relayer picks an order up, you can submit it yourself.
 - **Any EVM chain.** 40 chains are supported out of the box with public RPCs only. Anyone can deploy the pool on a chain from their own wallet by paying the one-time gas.
-- **Two ways to swap.** Route through a Nullpools market (1% pool fee), or through an aggregator with no pool fee: KyberSwap and 0x (Matcha) on EVM chains where they list the chain. You see both quotes before you sign.
-- **Two fees, both shown before you sign.** A pool swap fee (1% of the output, split 50% market creator, 20% treasury, 30% liquidity providers) and the relayer fee, which is locked into your signature.
+- **Two ways to swap.** Route through a Nullpools pool (1% pool fee), or through an aggregator with no pool fee: KyberSwap and 0x (Matcha) on EVM chains where they list the chain. You see both quotes before you sign.
+- **Two fees, both shown before you sign.** A pool swap fee (1% of the output, split 10% pool creator, 20% treasury, 70% liquidity providers) and the relayer fee, which is locked into your signature.
 
 Deposits and withdrawals are public on-chain.
 
@@ -79,9 +79,9 @@ Money moves in one place only: the shared pool contract on each EVM chain. Your 
 
 | Contract | Network | Address |
 |---|---|---|
-| Vault | Every EVM chain, same address (CREATE2) | [`0x5Bb8dfbcEb4e883B9E9C11b515A10fFe122264c9`](https://robinhoodchain.blockscout.com/address/0x5Bb8dfbcEb4e883B9E9C11b515A10fFe122264c9) |
-| ML-DSA verifier | Robinhood Chain | [`0xb81140b3d460771a264E9ca7B6d02CE03cC2211C`](https://robinhoodchain.blockscout.com/address/0xb81140b3d460771a264E9ca7B6d02CE03cC2211C) |
-| Keccak helper | Robinhood Chain | [`0x90206ebE9f2bf4d8F11A541bf6d451e6D826deF5`](https://robinhoodchain.blockscout.com/address/0x90206ebE9f2bf4d8F11A541bf6d451e6D826deF5) |
+| Vault | Every EVM chain, same address (CREATE2) | [`0xC33f5be802489609fFeeB08A7d983303e3700000`](https://robinhoodchain.blockscout.com/address/0xC33f5be802489609fFeeB08A7d983303e3700000) |
+| ML-DSA verifier | Robinhood Chain | [`0xf1C3036CBA2416Ee9F3C56757C7f4e61Dea261a9`](https://robinhoodchain.blockscout.com/address/0xf1C3036CBA2416Ee9F3C56757C7f4e61Dea261a9) |
+| Keccak helper | Robinhood Chain | [`0x16587b95220e5A25471884095260321a5fcA6C05`](https://robinhoodchain.blockscout.com/address/0x16587b95220e5A25471884095260321a5fcA6C05) |
 | Ledger | Starknet mainnet | [`0x02e783bb4048cc218c921ad426f479ebf3b29c6091e1cc32b00e93f537d688e1`](https://voyager.online/contract/0x02e783bb4048cc218c921ad426f479ebf3b29c6091e1cc32b00e93f537d688e1) |
 
 The vault address is the same on every chain because it is deployed with CREATE2. The vault has code only on chains where it has been activated; today that is Robinhood Chain (chain id 4663). Ledger class hash: [`0x206fca493b2839c63714fc55f458715a117aebaa7714e60a3de87346cf4efd2`](https://voyager.online/class/0x206fca493b2839c63714fc55f458715a117aebaa7714e60a3de87346cf4efd2).
@@ -92,7 +92,7 @@ The vault address is the same on every chain because it is deployed with CREATE2
 
 <details><summary>List as text</summary>
 
-Robinhood Chain · Ethereum · HyperEVM · Elysium · BNB Chain · Base · Polygon · Arbitrum · Optimism · Linea · Scroll · Blast · Mantle · Mode · Zora · Taiko · Manta Pacific · Fraxtal · Ink · Unichain · World Chain · Soneium · Lisk · opBNB · Katana · Avalanche · Gnosis · Celo · Sonic · Cronos · Moonbeam · Moonriver · Aurora · Sei · Berachain · Flare · Core · Monad · MegaETH · Plasma
+Robinhood Chain · Ethereum · HyperEVM · Elysium · BNB Chain · Base · Polygon · Arbitrum · Optimism · Linea · Scroll · ApeChain · Mantle · Mode · Zora · Taiko · Manta Pacific · Fraxtal · Ink · Unichain · World Chain · Soneium · Lisk · opBNB · Katana · Avalanche · Gnosis · Celo · Sonic · Cronos · Moonbeam · Moonriver · Aurora · Sei · Berachain · Flare · Core · Monad · MegaETH · Plasma
 
 </details>
 
@@ -104,7 +104,7 @@ A chain must run Cancun opcodes (the verifier uses `MCOPY`) and have the standar
 
 | Repository | What it holds |
 |---|---|
-| [`nullpools-web`](https://github.com/nullpoolscom/nullpools-web) | Web app and public site: accounts, markets, swaps, liquidity, chain deployment |
+| [`nullpools-web`](https://github.com/nullpoolscom/nullpools-web) | Web app and public site: accounts, pools, swaps, liquidity, chain deployment |
 | [`nullpools-evm`](https://github.com/nullpoolscom/nullpools-evm) | Solidity vault and pools, ML-DSA verifier integration, deploy scripts, chain registry, tests |
 | [`nullpools-relayer`](https://github.com/nullpoolscom/nullpools-relayer) | Relayer: watches signed orders and submits them for the fee |
 | [`nullpools-docs`](https://github.com/nullpoolscom/nullpools-docs) | Protocol guide, architecture, vault design, chain list, security |
