@@ -36,6 +36,7 @@
 - **Ownerless vault.** One shared pool contract per chain. No owner, no proxy, no pause, no admin. Only an account's own signature moves its funds.
 - **Open relayer network.** Anyone with gas can relay signed orders and earn the fee the user signed. If no relayer picks an order up, you can submit it yourself.
 - **Any EVM chain.** 40 chains are supported out of the box with public RPCs only. Anyone can deploy the pool on a chain from their own wallet by paying the one-time gas.
+- **Two ways to swap.** Route through a Nullpools market (1% pool fee), or through an aggregator with no pool fee: KyberSwap and 0x (Matcha) on EVM chains where they list the chain. You see both quotes before you sign.
 - **Two fees, both shown before you sign.** A pool swap fee (1% of the output, split 50% market creator, 20% treasury, 30% liquidity providers) and the relayer fee, which is locked into your signature.
 
 Deposits and withdrawals are public on-chain.
