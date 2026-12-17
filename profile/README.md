@@ -15,7 +15,6 @@
 <a href="https://github.com/nullpoolscom/nullpools-starknet"><img alt="cairo 2.14" src="https://img.shields.io/badge/cairo-2.14-0d1117?style=flat-square&labelColor=24292f"></a>
 <a href="https://voyager.online/contract/0x02e783bb4048cc218c921ad426f479ebf3b29c6091e1cc32b00e93f537d688e1"><img alt="source verified on Voyager" src="https://img.shields.io/badge/source-verified%20on%20Voyager-0d1117?style=flat-square&labelColor=24292f"></a>
 <a href="https://github.com/nullpoolscom/nullpools-starknet/actions/workflows/ci.yml"><img alt="starknet ledger CI" src="https://github.com/nullpoolscom/nullpools-starknet/actions/workflows/ci.yml/badge.svg"></a>
-<a href="https://github.com/nullpoolscom/nullpools-api-client/actions/workflows/ci.yml"><img alt="api client CI" src="https://github.com/nullpoolscom/nullpools-api-client/actions/workflows/ci.yml/badge.svg"></a>
 
 **Signs** every order from a post-quantum account that is separate from your wallet.<br>
 **Executes** through open relayers, so your wallet never signs a swap.<br>
@@ -108,7 +107,6 @@ A chain must run Cancun opcodes (the verifier uses `MCOPY`) and have the standar
 | [`nullpools-web`](https://github.com/nullpoolscom/nullpools-web) | Web app and public site: accounts, markets, swaps, liquidity, chain deployment |
 | [`nullpools-evm`](https://github.com/nullpoolscom/nullpools-evm) | Solidity vault and pools, ML-DSA verifier integration, deploy scripts, chain registry, tests |
 | [`nullpools-relayer`](https://github.com/nullpoolscom/nullpools-relayer) | Relayer: watches signed orders and submits them for the fee |
-| [`nullpools-api-client`](https://github.com/nullpoolscom/nullpools-api-client) | OpenAPI contract and generated client packages |
 | [`nullpools-docs`](https://github.com/nullpoolscom/nullpools-docs) | Protocol guide, architecture, vault design, chain list, security |
 | [`nullpools-starknet`](https://github.com/nullpoolscom/nullpools-starknet) | Cairo ledger on Starknet: a mailbox that carries signed orders. Holds no funds, no owner, no upgrade |
 | [`nullpools-zk-research`](https://github.com/nullpoolscom/nullpools-zk-research) | Archived Circom experiments from earlier designs |
