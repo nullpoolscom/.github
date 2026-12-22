@@ -75,10 +75,19 @@ flowchart LR
 1. **Create** an account from recovery words. It is derived locally and stays separate from your wallet.
 2. **Deposit** a token into the shared pool of a chain, directly from your wallet or through the private route.
 3. **Sign** an order (swap, add or remove liquidity, withdraw, claim fees) in your browser.
-4. **Relay.** The signed order goes to the Starknet ledger, which only carries messages. A relayer picks it up.
+4. **Relay.** The signed order is posted to the public Starknet ledger, which only carries messages. Any relayer can pick it up.
 5. **Settle.** The relayer submits it to the pool. The pool verifies the ML-DSA signature on-chain, executes, and pays the relayer fee.
 
 Money moves in one place only: the shared pool contract on each EVM chain. Your key, the relayers and the Starknet ledger carry signed messages.
+
+## What Starknet does
+
+Starknet is the public order ledger for every EVM chain Nullpools runs on.
+
+- **Orders are posted there.** A signed order (swap, add or remove liquidity, withdraw, claim fees) is written to the [ledger contract](https://voyager.online/contract/0x02e783bb4048cc218c921ad426f479ebf3b29c6091e1cc32b00e93f537d688e1#events) as an on-chain event. The same ledger serves all 40 EVM chains, and each order names its chain and vault.
+- **Any relayer can run them.** Relayers read the Feed or the ledger events directly, execute the order on the EVM vault and earn the fee the user signed. Nobody needs permission, and there is no default relayer.
+- **It holds no funds.** The ledger has no owner, no upgrade and no token balance. It does not verify signatures; the EVM vault does, on-chain, before it moves anything.
+- **It is not where privacy comes from.** Orders on the ledger are public. What keeps a trade unlinked to your wallet is the ML-DSA shadow account, because no wallet address appears on the trade, and funding through the private route leaves no on-chain link between wallet and account. Starknet is also the middle hop of that private route.
 
 ## Deployed contracts
 
@@ -89,7 +98,7 @@ Money moves in one place only: the shared pool contract on each EVM chain. Your 
 | Keccak helper | Robinhood Chain, BNB Chain, Ethereum | [`0x16587b95220e5A25471884095260321a5fcA6C05`](https://robinhoodchain.blockscout.com/address/0x16587b95220e5A25471884095260321a5fcA6C05) · [BscScan](https://bscscan.com/address/0x16587b95220e5A25471884095260321a5fcA6C05) · [Etherscan](https://etherscan.io/address/0x16587b95220e5A25471884095260321a5fcA6C05) |
 | Ledger | Starknet mainnet | [`0x02e783bb4048cc218c921ad426f479ebf3b29c6091e1cc32b00e93f537d688e1`](https://voyager.online/contract/0x02e783bb4048cc218c921ad426f479ebf3b29c6091e1cc32b00e93f537d688e1) |
 
-The vault address is the same on every chain because it is deployed with CREATE2. The vault has code only on chains where it has been activated; today that is Robinhood Chain (chain id 4663), BNB Chain (chain id 56) and Ethereum (chain id 1). Ledger class hash: [`0x206fca493b2839c63714fc55f458715a117aebaa7714e60a3de87346cf4efd2`](https://voyager.online/class/0x206fca493b2839c63714fc55f458715a117aebaa7714e60a3de87346cf4efd2).
+The vault address is the same on every chain because it is deployed with CREATE2. The vault has code only on chains where it has been activated; today that is Ethereum (chain id 1), Robinhood Chain (4663), BNB Chain (56), Base (8453), Ink (57073) and Elysium. Ledger class hash: [`0x206fca493b2839c63714fc55f458715a117aebaa7714e60a3de87346cf4efd2`](https://voyager.online/class/0x206fca493b2839c63714fc55f458715a117aebaa7714e60a3de87346cf4efd2).
 
 ## Supported chains
 
