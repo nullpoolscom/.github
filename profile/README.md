@@ -6,7 +6,7 @@
 <a href="https://x.com/nullpoolsdotcom"><img alt="X nullpoolsdotcom" src="https://img.shields.io/badge/X-nullpoolsdotcom-0d1117?style=flat-square&labelColor=24292f"></a>
 <a href="https://github.com/nullpoolscom/nullpools-docs"><img alt="accounts ML-DSA FIPS 204" src="https://img.shields.io/badge/accounts-ML--DSA%20FIPS%20204-0d1117?style=flat-square&labelColor=24292f"></a>
 <a href="https://github.com/nullpoolscom/nullpools-starknet"><img alt="ledger Starknet" src="https://img.shields.io/badge/ledger-Starknet-0d1117?style=flat-square&labelColor=24292f"></a>
-<a href="https://github.com/nullpoolscom/nullpools-docs/blob/main/CHAINS.md"><img alt="chains 40 EVM" src="https://img.shields.io/badge/chains-40%20EVM-0d1117?style=flat-square&labelColor=24292f"></a>
+<a href="https://github.com/nullpoolscom/nullpools-docs/blob/main/CHAINS.md"><img alt="chains 40+ EVM" src="https://img.shields.io/badge/chains-40%2B%20EVM-0d1117?style=flat-square&labelColor=24292f"></a>
 <a href="https://github.com/nullpoolscom/nullpools-evm"><img alt="vault same address everywhere" src="https://img.shields.io/badge/vault-same%20address%20everywhere-0d1117?style=flat-square&labelColor=24292f"></a>
 <a href="https://github.com/nullpoolscom/nullpools-relayer"><img alt="relayers permissionless" src="https://img.shields.io/badge/relayers-permissionless-0d1117?style=flat-square&labelColor=24292f"></a>
 <br>
@@ -22,7 +22,7 @@
 
 [Website](https://nullpools.com) · [App](https://nullpools.com/app) · [Docs](https://github.com/nullpoolscom/nullpools-docs) · [Chains](#supported-chains) · [Repositories](#repositories) · [X](https://x.com/nullpoolsdotcom)
 
-<img src="./assets/stats.svg" alt="40 EVM chains, 1 ownerless vault per chain, ML-DSA signatures, 12 of 12 ledger tests, 1% pool fee" width="100%">
+<img src="./assets/stats.svg" alt="40+ EVM chains, 1 ownerless vault per chain, ML-DSA signatures, 12 of 12 ledger tests, 1% pool fee" width="100%">
 
 <sub><em>contract not audited yet, try with small amounts first</em></sub>
 
@@ -34,7 +34,7 @@
 - **Post-quantum accounts.** Nullpools is post-quantum first. Your account is an off-chain ML-DSA (FIPS 204) key derived from 24 recovery words and kept encrypted in your browser, not a wallet. Its id is the hash of the ML-DSA-44 public key, and every withdrawal, swap and liquidity action needs a valid signature from that key.
 - **Ownerless vault.** One shared pool contract per chain. No owner, no proxy, no pause, no admin. Only an account's own signature moves its funds.
 - **Open relayer network.** There is no default relayer. Anyone with gas can execute a posted order from the Feed in the app, or run the relayer bot, and earn the fee the user signed. If no relayer picks an order up, you can submit it yourself.
-- **Any EVM chain.** 40 chains are supported out of the box with public RPCs only. Anyone can deploy the pool on a chain from their own wallet by paying the one-time gas.
+- **Any EVM chain.** More than 40 chains are supported out of the box with public RPCs only. Anyone can deploy the pool on a chain from their own wallet by paying the one-time gas.
 - **Two ways to swap.** Route through a Nullpools pool (1% pool fee), or through an aggregator with no pool fee: KyberSwap and 0x (Matcha) on EVM chains where they list the chain. You see both quotes before you sign.
 - **Two fees, both shown before you sign.** A pool swap fee (1% of the output, split 10% pool creator, 20% treasury, 70% liquidity providers) and the relayer fee, which is locked into your signature.
 
@@ -102,11 +102,11 @@ The vault address is the same on every chain because it is deployed with CREATE2
 
 ## Supported chains
 
-<img src="./assets/chains.svg" alt="40 supported EVM chains" width="100%">
+<img src="./assets/chains.svg" alt="40+ supported EVM chains" width="100%">
 
 <details><summary>List as text</summary>
 
-Robinhood Chain · Ethereum · HyperEVM · Elysium · BNB Chain · Base · Polygon · Arbitrum · Optimism · Linea · Scroll · ApeChain · Mantle · Mode · Zora · Taiko · Manta Pacific · Fraxtal · Ink · Unichain · World Chain · Soneium · Lisk · opBNB · Katana · Avalanche · Gnosis · Celo · Sonic · Cronos · Moonbeam · Moonriver · Aurora · Sei · Berachain · Flare · Core · Monad · MegaETH · Plasma
+Robinhood Chain · Ethereum · HyperEVM · Elysium · BNB Chain · Base · Polygon · Arbitrum · Optimism · Linea · Scroll · ApeChain · Mantle · Mode · Zora · Taiko · Manta Pacific · Fraxtal · Ink · Unichain · World Chain · Soneium · Kaia · opBNB · Katana · Avalanche · Gnosis · Celo · Sonic · Cronos · Moonbeam · Moonriver · Aurora · Sei · Berachain · Flare · Core · Monad · Arc · Stable · Plasma
 
 </details>
 
